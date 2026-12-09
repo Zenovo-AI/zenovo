@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Zenovo AI designs and builds agentic AI systems for insurance, healthcare, and professional services teams."
+} = Astro.props;
+const pathname = Astro.url.pathname;
+const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Zenovo AI home">
+      <span class="brand-mark"></span>
+      <span>Zenovo AI</span>
+    </a>
+    <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/solutions" aria-current={isActive("/solutions") ? "page" : undefined}>Solutions</a>
+      <a href="/services" aria-current={isActive("/services") ? "page" : undefined}>Services</a>
+      <a href="/work" aria-current={isActive("/work") ? "page" : undefined}>Work</a>
+      <a href="/#about">About</a>
+    </nav>
+    <a class="button button-primary nav-cta" href="/#assessment">Book an assessment</a>
+  </header>
+  <main><slot /></main>
+  <footer class="footer section-shell">
+    <div class="footer-main">
+      <div><a class="brand" href="/"><span class="brand-mark"></span><span>Zenovo AI</span></a><p>Practical AI that actually ships.</p></div>
+      <nav><a href="/solutions">Solutions</a><a href="/services">Services</a><a href="/work">Work</a><a href="/#about">About</a><a href="mailto:hello@zenovo.ai">Contact</a></nav>
+      <div class="footer-links"><a href="#">LinkedIn</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Zenovo AI</span></div>
+  </footer>
+  <script is:inline src="/script.js"></script>
+</body>
+</html>
